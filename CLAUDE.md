@@ -4,7 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Status
 
-Freshly-generated Rails 8.1 application (Ruby 3.4.6). No domain models, controllers, or routes have been added yet — `app/` only contains the `Application*` base classes, and `config/routes.rb` only defines the `/up` health check. Despite the repo name ("KittensAPI"), this was generated as a full Rails app (with views, Hotwire, Propshaft asset pipeline, Importmap), **not** as `rails new --api`.
+Rails 8.1 / Ruby 3.4.6 app, generated as a full Rails app (with views, Hotwire, Propshaft, Importmap) — **not** `rails new --api`. The project is a practice exercise from The Odin Project; assignment lives in `docs/assignment.md`, progress tracker in `docs/todo.md`.
+
+**Domain:** single `Kitten` resource (`name`, `age`, `cuteness`, `softness`) with all 7 RESTful actions and ERB views. Part 1 (HTML CRUD with flash and form errors) is complete. Part 2 (JSON API on `index` / `show` via `respond_to`, plus HTTParty smoke tests) is not yet started.
+
+Seed data: `bin/rails db:seed` loads 10 example kittens (idempotent via `find_or_create_by!`).
 
 ## Common commands
 

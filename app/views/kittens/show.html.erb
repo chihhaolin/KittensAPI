@@ -1,0 +1,17 @@
+<h1><%= @kitten.name %></h1>
+
+<div class="kitten-card">
+  <dl>
+    <dt>Age</dt>      <dd><%= @kitten.age %></dd>
+    <dt>Cuteness</dt> <dd><%= stat_bar @kitten.cuteness %></dd>
+    <dt>Softness</dt> <dd><%= stat_bar @kitten.softness %></dd>
+  </dl>
+</div>
+
+<div class="action-row">
+  <%= link_to "Edit", edit_kitten_path(@kitten), class: "btn" %>
+  <%= link_to "Back to all kittens", kittens_path, class: "btn btn-secondary" %>
+  <%= button_to "Delete", @kitten, method: :delete,
+        class: "btn btn-danger",
+        data: { turbo_confirm: "Delete #{@kitten.name}?" } %>
+</div>

@@ -1,10 +1,219 @@
-/*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
- */
+:root {
+  --bg: #fdf6f0;
+  --surface: #ffffff;
+  --ink: #2d2235;
+  --muted: #7a6f85;
+  --accent: #e76f9a;
+  --accent-dark: #c14e7c;
+  --border: #ead7e1;
+  --notice-bg: #e7f7ed;
+  --notice-fg: #1f6b3a;
+  --alert-bg: #fdecec;
+  --alert-fg: #a3252b;
+  --shadow: 0 4px 16px rgba(45, 34, 53, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+main, .container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+h1 {
+  font-size: 2rem;
+  margin: 0 0 1.25rem;
+  letter-spacing: -0.01em;
+}
+h1::before { content: "🐱  "; }
+
+h3 { margin: 0 0 0.5rem; font-size: 1.05rem; }
+
+a {
+  color: var(--accent-dark);
+  text-decoration: none;
+  font-weight: 500;
+}
+a:hover { text-decoration: underline; }
+
+/* ---------- Flash ---------- */
+.flash {
+  max-width: 880px;
+  margin: 1rem auto 0;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-weight: 500;
+  border: 1px solid transparent;
+}
+.flash-notice { background: var(--notice-bg); color: var(--notice-fg); border-color: #b8e0c5; }
+.flash-alert  { background: var(--alert-bg);  color: var(--alert-fg);  border-color: #f3c4c4; }
+
+/* ---------- Card / Table ---------- */
+.kitten-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+table.kittens {
+  width: 100%;
+  background: var(--surface);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+table.kittens th, table.kittens td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+table.kittens th {
+  background: #fbecf2;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+table.kittens tr:last-child td { border-bottom: none; }
+table.kittens tr:hover td { background: #fff8fb; }
+table.kittens .actions { white-space: nowrap; text-align: right; }
+table.kittens .actions a, table.kittens .actions form { margin-left: 0.5rem; display: inline-block; vertical-align: middle; }
+
+.empty-state {
+  background: var(--surface);
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ---------- Show ---------- */
+.kitten-card {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 1.5rem 1.75rem;
+  box-shadow: var(--shadow);
+}
+.kitten-card dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1.5rem; margin: 0; }
+.kitten-card dt { color: var(--muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.kitten-card dd { margin: 0; font-weight: 500; }
+
+.action-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 1.25rem;
+  flex-wrap: wrap;
+}
+
+/* ---------- Forms ---------- */
+form.kitten-form {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 1.5rem 1.75rem;
+  box-shadow: var(--shadow);
+}
+form.kitten-form .field { margin-bottom: 1rem; }
+form.kitten-form label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+form.kitten-form input[type="text"],
+form.kitten-form input[type="number"] {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  background: #fff;
+  color: var(--ink);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+form.kitten-form input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(231, 111, 154, 0.18);
+}
+
+.form-errors {
+  background: var(--alert-bg);
+  color: var(--alert-fg);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+.form-errors ul { margin: 0.25rem 0 0; padding-left: 1.25rem; }
+
+/* ---------- Buttons ---------- */
+input[type="submit"],
+button,
+.btn {
+  display: inline-block;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.05s;
+  text-decoration: none;
+  font-family: inherit;
+}
+input[type="submit"]:hover,
+button:hover,
+.btn:hover { background: var(--accent-dark); text-decoration: none; }
+input[type="submit"]:active, button:active, .btn:active { transform: translateY(1px); }
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border);
+}
+.btn-secondary:hover { background: #f6e9ef; color: var(--ink); }
+
+.btn-danger { background: #c14e4e; }
+.btn-danger:hover { background: #9c3838; }
+
+form.button_to { display: inline; margin: 0; }
+
+/* ---------- Stat bars ---------- */
+.stat-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 90px;
+}
+.stat-bar .bar {
+  width: 70px;
+  height: 8px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.stat-bar .bar > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+}
+.stat-bar .num { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.9rem; }
