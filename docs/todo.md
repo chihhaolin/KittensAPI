@@ -33,15 +33,17 @@
 
 ## Part 2 — JSON API
 
-- [ ] `bundle add httparty`
-- [ ] `index` 用 `respond_to` 同時支援 HTML 與 JSON
-- [ ] `show` 用 `respond_to` 同時支援 HTML 與 JSON
-- [ ] rails console 測試：
+- [x] `bundle add httparty`
+- [x] `index` 用 `respond_to` 同時支援 HTML 與 JSON
+- [x] `show` 用 `respond_to` 同時支援 HTML 與 JSON
+- [x] rails console 測試：
   ```ruby
   HTTParty.get("http://localhost:3000/kittens", headers: { 'Accept' => 'application/json' })
   HTTParty.get("http://localhost:3000/kittens/1", headers: { 'Accept' => 'application/json' })
   ```
-- [ ] `create` / `update` / `destroy` **不用**做 API（CSRF 會擋，作業明說不需要）
+- [x] `create` / `update` / `destroy` **不用**做 API（CSRF 會擋，作業明說不需要）
+
+✅ Part 2 完成：JSON 端點透過 `.json` 副檔名或 `Accept: application/json` 都會返回 JSON；預設仍回傳 HTML。
 
 ---
 

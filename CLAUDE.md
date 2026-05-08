@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Rails 8.1 / Ruby 3.4.6 app, generated as a full Rails app (with views, Hotwire, Propshaft, Importmap) — **not** `rails new --api`. The project is a practice exercise from The Odin Project; assignment lives in `docs/assignment.md`, progress tracker in `docs/todo.md`.
 
-**Domain:** single `Kitten` resource (`name`, `age`, `cuteness`, `softness`) with all 7 RESTful actions and ERB views. Part 1 (HTML CRUD with flash and form errors) is complete. Part 2 (JSON API on `index` / `show` via `respond_to`, plus HTTParty smoke tests) is not yet started.
+**Domain:** single `Kitten` resource (`name`, `age`, `cuteness`, `softness`) with all 7 RESTful actions and ERB views. Both parts of the assignment are complete: Part 1 (HTML CRUD with flash and form errors) and Part 2 (JSON API on `index` / `show` via `respond_to`, with `httparty` available for console smoke-tests). `create` / `update` / `destroy` are intentionally HTML-only — CSRF blocks JSON writes and the assignment does not require them.
 
 Seed data: `bin/rails db:seed` loads 10 example kittens (idempotent via `find_or_create_by!`).
 
